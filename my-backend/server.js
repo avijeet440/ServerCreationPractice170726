@@ -1,6 +1,6 @@
-// ========================================
+
 // IMPORT PACKAGES, CREATE EXPRESS APP
-// ========================================
+
 
 const express = require("express");
 const app = express();
@@ -11,17 +11,17 @@ const PORT = process.env.PORT;
 const mongodbURL = process.env.MONGO_URI;
 
 
-// ========================================
+
 // MIDDLEWARE
-// ========================================
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
-// ========================================
+
 // CONNECT TO MONGODB
-// ========================================
+
 
 mongoose
     .connect(mongodbURL)
@@ -33,9 +33,9 @@ mongoose
     });
 
 
-// ========================================
+
 // CREATE USER SCHEMA
-// ========================================
+
 
 const userSchema = new mongoose.Schema(
     {
@@ -80,16 +80,15 @@ const userSchema = new mongoose.Schema(
 );
 
 
-// ========================================
+
 // CREATE USER MODEL
-// ========================================
 
 const User = mongoose.model("User", userSchema);
 
 
-// ========================================
+
 // HOME ROUTE
-// ========================================
+
 
 app.get("/", (req, res) => {
     return res.status(200).json({
@@ -99,9 +98,9 @@ app.get("/", (req, res) => {
 });
 
 
-// ========================================
+
 // GET ALL USERS + CREATE USER
-// ========================================
+
 
 app.route("/api/users")
 
@@ -181,9 +180,9 @@ app.route("/api/users")
     });
 
 
-// ========================================
+
 // GET ONE + UPDATE + DELETE USER
-// ========================================
+
 
 app.route("/api/users/:id")
 
@@ -281,9 +280,9 @@ app.route("/api/users/:id")
     });
 
 
-// ========================================
+
 // 404 - ROUTE NOT FOUND
-// ========================================
+
 
 app.use((req, res) => {
     return res.status(404).json({
@@ -293,9 +292,9 @@ app.use((req, res) => {
 });
 
 
-// ========================================
+
 // START SERVER
-// ========================================
+
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
